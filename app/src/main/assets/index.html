@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poultry Farm Manager</title>
+  <style>
+    body { font-family: sans-serif; margin: 16px; background: #f4f6f8; }
+    .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    input, button { width: 100%; padding: 10px; margin-top: 8px; box-sizing: border-box; }
+    button { background: #16a34a; color: #fff; border: none; border-radius: 6px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Poultry Farm Manager</h2>
+    <p>ऑफलाइन नोंद (LocalStorage)</p>
+    <input id="noteInput" type="text" placeholder="बॅच / फीड / मोर्टालिटी नोंद लिहा..." />
+    <button onclick="saveNote()">सेव्ह करा</button>
+    <ul id="noteList"></ul>
+  </div>
+  <script>
+    const KEY = "poultry_notes_v1";
+    function render() {
+      const list = document.getElementById("noteList");
+      const items = JSON.parse(localStorage.getItem(KEY) || "[]");
+      list.innerHTML = items.map(x => "<li>" + x + "</li>").join("");
+    }
+    function saveNote() {
+      const inp = document.getElementById("noteInput");
+      if (!inp.value.trim()) return;
+      const items = JSON.parse(localStorage.getItem(KEY) || "[]");
+      items.unshift(inp.value.trim());
+      localStorage.setItem(KEY, JSON.stringify(items));
+      inp.value = "";
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
